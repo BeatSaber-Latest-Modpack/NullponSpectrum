@@ -65,9 +65,14 @@ namespace NullponSpectrum.Controllers
             /*GameObject parent = new GameObject("visualizerFloorFrame");
             parent.transform.SetParent(visualizerFloorRoot.transform);*/
 
+            // The default material of primitives has no shader for the game's render pipeline and would be pink
+            Material material = new Material(VisualizerUtil.GetShader("Custom/Glowing"));
+            material.SetColor("_Color", Color.gray.ColorWithAlpha(0f));
+
             for (int i = 0; i < 4; i++)
             {
                 GameObject child = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                child.GetComponent<MeshRenderer>().sharedMaterial = material;
                 child.transform.SetParent(visualizerFloorRoot.transform, false);
 
                 Transform cubeTransform = child.transform;
