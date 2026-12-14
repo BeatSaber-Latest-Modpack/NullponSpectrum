@@ -406,9 +406,8 @@ namespace NullponSpectrum.Controllers
             var colorOl = ps.colorOverLifetime;
             colorOl.enabled = true;
             var g = new Gradient();
-            g.SetKeys(
-                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 0.55f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.92f, 0.45f), new GradientAlphaKey(0f, 1f) });
+            g.colorKeys = new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 0.55f), new GradientColorKey(Color.white, 1f) };
+            g.alphaKeys = new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.92f, 0.45f), new GradientAlphaKey(0f, 1f) };
             colorOl.color = g;
 
             Shader shader = VisualizerUtil.GetShader("Particles/Additive")

@@ -557,15 +557,14 @@ namespace NullponSpectrum.Controllers
             var colorOl = ps.colorOverLifetime;
             colorOl.enabled = true;
             var g = new Gradient();
-            g.SetKeys(
-                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(1f, 0.55f, 0.15f), 1f) },
-                new[]
-                {
-                    new GradientAlphaKey(1f, 0f),
-                    new GradientAlphaKey(0.92f, 0.5f),
-                    new GradientAlphaKey(0.45f, 0.78f),
-                    new GradientAlphaKey(0f, 1f)
-                });
+            g.colorKeys = new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(1f, 0.55f, 0.15f), 1f) };
+            g.alphaKeys = new[]
+            {
+                new GradientAlphaKey(1f, 0f),
+                new GradientAlphaKey(0.92f, 0.5f),
+                new GradientAlphaKey(0.45f, 0.78f),
+                new GradientAlphaKey(0f, 1f)
+            };
             colorOl.color = g;
 
             Shader sparkShader = VisualizerUtil.GetShader("Particles/Additive")
