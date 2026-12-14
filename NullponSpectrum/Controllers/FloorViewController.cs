@@ -21,8 +21,16 @@ namespace NullponSpectrum.Controllers
             Right,
         };
 
+        private readonly FloorAdjustorUtil _floorAdjustorUtil;
+
+        public FloorViewController(FloorAdjustorUtil floorAdjustorUtil)
+        {
+            this._floorAdjustorUtil = floorAdjustorUtil;
+        }
+
         public void Initialize()
         {
+            this._floorAdjustorUtil.Setup();
 
             visualizerFloorRoot = new GameObject("visualizerFloorRoot");
             visualizerFloorRoot.transform.SetParent(Utilities.FloorAdjustorUtil.NullponSpectrumFloor.transform, false);

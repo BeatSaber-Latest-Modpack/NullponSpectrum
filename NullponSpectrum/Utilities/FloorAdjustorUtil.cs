@@ -14,6 +14,7 @@ namespace NullponSpectrum.Utilities
         public static bool IsInstallNalulunaAvatars { get; private set; }
         public static bool IsFloorEnable { get; set; } = false;
         private bool FloorFlag = false;
+        private bool _isSetup = false;
 
         public static GameObject NullponSpectrumFloor;
         public static Transform FloorTransform;
@@ -21,12 +22,29 @@ namespace NullponSpectrum.Utilities
         private static GameObject CustomPlatforms;
         private static GameObject PlayersPlace;
 
-        private void Awake()
+        private void Awake() => this.Setup();
+
+        /// <summary>
+        /// In multiplayer the player is still inactive when the controllers are initialized, so Awake would be too late
+        /// </summary>
+        public void Setup()
         {
+            if (this._isSetup)
+            {
+                return;
+            }
+            this._isSetup = true;
+
             IsInstallVMCAvatar = PluginManager.GetPluginFromId("VMCAvatar") != null;
             IsInstallNalulunaAvatars = PluginManager.GetPluginFromId("NalulunaAvatars") != null;
             FloorFlag = false;
             NullponSpectrumFloor = new GameObject("NullponSpectrumFloor");
+            var playerContext = this.GetComponentInParent<Zenject.GameObjectContext>(true);
+            if (playerContext != null)
+            {
+                // Every player has an own place in multiplayer
+                NullponSpectrumFloor.transform.SetParent(playerContext.transform, false);
+            }
             Environment = GameObject.Find("Environment");
             CustomPlatforms = GameObject.Find("CustomPlatforms");
             PlayersPlace = GameObject.Find("Environment/PlayersPlace");
