@@ -212,7 +212,7 @@ namespace NullponSpectrum.Controllers
         {
             // メッシュになるようのオブジェクト生成
             var lineColor = Color.HSVToRGB(0.5f, 0f, 0f);
-            _lineMaterial = new Material(Shader.Find("Custom/Glowing"));
+            _lineMaterial = new Material(VisualizerUtil.GetShader("Custom/Glowing"));
             _lineMaterial.SetColor("_Color", lineColor.ColorWithAlpha(0f));
 
             for (int i = 0; i < 5; i++)
